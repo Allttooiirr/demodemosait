@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Сталь — барбершоп</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Russo+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F7FA;--surface:#FFFFFF;--fg:#14213D;--muted:#5B6678;--line:#D9DEE7;--red:#C8312B;--navy:#14213D;--on-navy:#F5F7FA;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1428;--surface:#142042;--fg:#EEF1F7;--muted:#A3AEC4;--line:#26335A;--navy:#0A1022;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1428;--surface:#142042;--fg:#EEF1F7;--muted:#A3AEC4;--line:#26335A;--navy:#0A1022;color-scheme:dark}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.55 Onest,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:30}
+h1,h2,h3{font-family:"Russo One",Impact,"Arial Black",sans-serif;font-weight:400;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--navy);color:var(--on-navy)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{font-family:"Russo One",Impact,sans-serif;font-size:22px;text-decoration:none;letter-spacing:.02em}
+nav{display:flex;gap:22px;font-size:15px}
+nav a{text-decoration:none;opacity:.85}
+nav a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#06210F;font-weight:600;text-decoration:none;padding:12px 20px;border-radius:10px;border:0;font-size:16px;cursor:pointer}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.btn.sm{padding:8px 14px;font-size:14px}
+.hero{background:var(--navy);color:var(--on-navy);padding:56px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1fr 150px;gap:40px;align-items:center}
+.hero h1{font-size:clamp(34px,6.4vw,64px)}
+.hero p{max-width:46ch;font-size:19px;color:#C9D1E0;margin:20px 0 28px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.pole{width:92px;height:300px;margin:0 auto;border-radius:46px;border:6px solid #E8ECF3;
+  background:repeating-linear-gradient(-45deg,var(--red) 0 22px,#fff 22px 44px,#2B4FA3 44px 66px,#fff 66px 88px);
+  background-size:124px 124px;animation:spin 5s linear infinite}
+@keyframes spin{to{background-position:0 124px}}
+@media (prefers-reduced-motion:reduce){.pole{animation:none}}
+section{padding:64px 0}
+h2{font-size:clamp(28px,4.4vw,40px);margin-bottom:8px}
+.lead{color:var(--muted);margin:0 0 32px;max-width:60ch}
+.price{list-style:none;margin:0;padding:0;border-top:2px solid var(--fg)}
+.price li{display:grid;grid-template-columns:1fr auto auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.price b{font-weight:600;font-size:18px}
+.price small{display:block;color:var(--muted);font-size:14px}
+.price .sum{font-family:"Russo One",Impact,sans-serif;font-size:20px;white-space:nowrap}
+.barbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px}
+.barber{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.who{display:flex;gap:16px;align-items:center;padding:20px}
+.who svg{flex:none;width:84px;height:84px;border-radius:50%;background:var(--navy)}
+.who h3{font-size:22px}
+.who p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:0 20px}
+.work{aspect-ratio:3/4;border-radius:8px;display:flex;align-items:flex-end;padding:8px;color:#fff;font-size:13px;font-weight:500;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.barber .btn{margin:20px;justify-content:center}
+.note{font-size:14px;color:var(--muted);margin-top:20px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.info div{border-left:4px solid var(--red);padding:2px 0 2px 16px}
+.info h3{font-size:18px;margin-bottom:8px}
+.info p{margin:0;color:var(--muted)}
+.info p+p{margin-top:4px}
+.final{background:var(--navy);color:var(--on-navy);text-align:center}
+.final p{color:#C9D1E0;margin:12px auto 28px;max-width:46ch}
+footer{padding:24px 0;text-align:center;color:var(--muted);font-size:14px}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;width:58px;height:58px;border-radius:50%;background:#25D366;display:none;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+@media (max-width:720px){
+  nav{display:none}
+  .hero .wrap{grid-template-columns:1fr}
+  .pole{width:70px;height:120px;border-radius:35px;order:-1;margin:0 0 4px}
+  .price li{grid-template-columns:1fr auto}
+  .price li .btn{grid-column:1/-1;justify-self:start}
+  section{padding:48px 0}
+  .fab{display:flex}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">СТАЛЬ</a>
+    <nav>
+      <a href="#prices">Цены</a><a href="#barbers">Барберы</a><a href="#info">Контакты</a>
+    </nav>
+    <a class="btn sm" data-wa="Здравствуйте! Хочу записаться в барбершоп." target="_blank" rel="noopener">Записаться</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Чёткая стрижка. Ровная борода. Без очереди.</h1>
+        <p>Мужской барбершоп: запишитесь в WhatsApp за минуту, выберите барбера и время, а мы подготовим кресло к вашему приходу.</p>
+        <div class="cta">
+          <a class="btn" data-wa="Здравствуйте! Хочу записаться в барбершоп." target="_blank" rel="noopener">Записаться в WhatsApp</a>
+          <a class="btn ghost" href="#prices">Смотреть цены</a>
+        </div>
+      </div>
+      <div class="pole" role="img" aria-label="Барберский столб"></div>
+    </div>
+  </div>
+
+  <section id="prices">
+    <div class="wrap">
+      <h2>Услуги и цены</h2>
+      <p class="lead">Цены указаны за одного клиента. Точную стоимость барбер назовёт после осмотра: она зависит от длины и густоты волос.</p>
+      <ul class="price" id="priceList"></ul>
+    </div>
+  </section>
+
+  <section id="barbers" style="background:var(--surface)">
+    <div class="wrap">
+      <h2>Наши барберы</h2>
+      <p class="lead">Выберите мастера по стилю его работ и запишитесь к нему напрямую.</p>
+      <div class="barbers" id="barberList"></div>
+      <p class="note">Это демо: фото барберов и работ — заглушки. Замените их на реальные снимки.</p>
+    </div>
+  </section>
+
+  <section id="info">
+    <div class="wrap">
+      <h2>Как нас найти</h2>
+      <p class="lead">Работаем без выходных. Записаться можно и в день визита.</p>
+      <div class="info">
+        <div><h3>Адрес</h3><p>ул. Примерная, 12</p><p>Вход со двора, 2 этаж</p></div>
+        <div><h3>Часы работы</h3><p>Пн–Пт: 10:00–21:00</p><p>Сб–Вс: 11:00–20:00</p></div>
+        <div><h3>Связь</h3><p>WhatsApp: +7 700 123 45 67</p><p>Instagram: @stal.barber</p></div>
+        <div><h3>Что входит в визит</h3><p>Полотенце, мытьё головы, чай или кофе, укладка в подарок.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Свободные окна на этой неделе</h2>
+      <p>Напишите нам, какую услугу хотите и к какому барберу, мы подберём время.</p>
+      <a class="btn" data-wa="Здравствуйте! Хочу записаться на ближайшее время." target="_blank" rel="noopener">Написать в WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer>© Сталь, барбершоп. Демо-версия сайта.</footer>
+
+<a class="fab" data-wa="Здравствуйте! Хочу записаться в барбершоп." target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#06210F" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.100-1.500-.7-2.400-1.300-3.400-2.900-.3-.5.300-.5.800-1.500.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.100-.7.300-.2.300-.9.900-.9 2.200s.9 2.500 1.100 2.700c.1.200 1.800 2.800 4.400 3.900 1.600.7 2.200.7 3 .6.500-.1 1.500-.6 1.700-1.200.2-.6.200-1.100.2-1.200-.1-.2-.3-.2-.5-.3z"/></svg>
+</a>
+
+<script>
+// ← Замените номер на настоящий (формат без «+» и пробелов)
+const WA_NUMBER = "77001234567";
+
+const services = [
+  {n:"Мужская стрижка", d:"Машинка и ножницы, мытьё головы, укладка", p:"5 000 ₸", t:"45 мин"},
+  {n:"Стрижка и борода", d:"Полный образ за один визит", p:"8 000 ₸", t:"1 ч 15 мин"},
+  {n:"Моделирование бороды", d:"Контур, форма, уход маслом", p:"3 500 ₸", t:"30 мин"},
+  {n:"Королевское бритьё", d:"Опасная бритва, горячее полотенце", p:"4 500 ₸", t:"40 мин"},
+  {n:"Детская стрижка", d:"До 12 лет", p:"3 500 ₸", t:"30 мин"},
+  {n:"Отец и сын", d:"Две стрижки подряд", p:"8 500 ₸", t:"1 ч 15 мин"},
+  {n:"Камуфляж седины", d:"Мягкое тонирование волос и бороды", p:"4 000 ₸", t:"30 мин"},
+  {n:"Укладка", d:"Стайлинг для встречи или фото", p:"2 000 ₸", t:"15 мин"}
+];
+
+const barbers = [
+  {n:"Данияр", r:"Старший барбер", e:"8 лет опыта", skin:"#E0B48F", hair:"#1C1C1C", beard:true,
+   w:[["Фейд",212],["Классика",28],["Кроп",350]]},
+  {n:"Арман", r:"Барбер, специалист по бородам", e:"5 лет опыта", skin:"#D9A67E", hair:"#3A2A1F", beard:true,
+   w:[["Борода",18],["Бритьё",160],["Стрижка + борода",260]]},
+  {n:"Тимур", r:"Барбер", e:"3 года опыта", skin:"#EBC6A4", hair:"#7A5230", beard:false,
+   w:[["Текстура",340],["Детская",120],["Андеркат",230]]}
+];
+
+const wa = t => "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(t);
+document.querySelectorAll("[data-wa]").forEach(a => a.href = wa(a.dataset.wa));
+
+document.getElementById("priceList").innerHTML = services.map(s =>
+  `<li><span><b>${s.n}</b><small>${s.d} · ${s.t}</small></span>
+   <span class="sum">${s.p}</span>
+   <a class="btn sm" target="_blank" rel="noopener" href="${wa("Здравствуйте! Хочу записаться на услугу: " + s.n)}">Записаться</a></li>`
+).join("");
+
+const avatar = b => `<svg viewBox="0 0 84 84" role="img" aria-label="Фото: ${b.n}">
+  <path d="M10 84c2-18 15-24 32-24s30 6 32 24z" fill="#2B4FA3"/>
+  <circle cx="42" cy="38" r="17" fill="${b.skin}"/>
+  <path d="M25 36c0-14 8-19 17-19s17 5 17 19c-4-6-9-9-17-9s-13 3-17 9z" fill="${b.hair}"/>
+  ${b.beard ? `<path d="M26 42c1 14 8 20 16 20s15-6 16-20c-4 5-8 6-16 6s-12-1-16-6z" fill="${b.hair}"/>` : ""}
+</svg>`;
+
+document.getElementById("barberList").innerHTML = barbers.map(b =>
+  `<article class="barber">
+    <div class="who">${avatar(b)}<div><h3>${b.n}</h3><p>${b.r}<br>${b.e}</p></div></div>
+    <div class="works">${b.w.map(w =>
+      // Замените этот div на <img src="ваше-фото.jpg" alt="..."> для реального портфолио
+      `<div class="work" style="background:linear-gradient(160deg,hsl(${w[1]} 28% 30%),hsl(${w[1]} 32% 18%))">${w[0]}</div>`).join("")}</div>
+    <a class="btn" target="_blank" rel="noopener" href="${wa("Здравствуйте! Хочу записаться к барберу " + b.n)}">Записаться к ${b.n}</a>
+  </article>`
+).join("");
+</script>
+</body>
+</html>
